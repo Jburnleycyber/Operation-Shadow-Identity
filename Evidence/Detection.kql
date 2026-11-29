@@ -1,0 +1,11 @@
+ShadowSignInLogs_CL
+| where TimeGenerated >= ago(30m)
+| where ResultType == "50126"
+| summarize FailedAttempts = count(),
+    TargetedUsers = dcount(UserPrincipalName),
+    TargetedAccounts = make_set(UserPrincipalName),
+    TargetedApplications = make_set(AppDisplayName),
+    FirstAttempt = min(TimeGenerated),
+    LastAttempt = max(TimeGenerated) by IPAddress
+| where TargetedUsers >= 5
+| sort by TargetedUsers desc
