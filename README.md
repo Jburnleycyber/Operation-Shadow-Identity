@@ -1,5 +1,9 @@
 # Operation Shadow Identity
 
+![Operation Shadow Identity portfolio cover](./operation-shadow-identity-thumbnail.png)
+
+*Cover illustration. The lab verified detection; no production containment was performed.*
+
 Independent cybersecurity lab | Microsoft Sentinel · KQL · Azure Monitor Logs · PowerShell
 
 ## Overview
